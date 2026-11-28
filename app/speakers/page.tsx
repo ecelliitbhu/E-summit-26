@@ -60,19 +60,22 @@ const page: FunctionComponent<Props> = () => {
       {/* Interactive Background */}
       <InteractiveBackground />
 
-      <section>
+      <section className="w-full">
         <div className="pt-24 w-full min-h-screen flex flex-col items-center">
-          <div>
+          <div className="w-full max-w-4xl px-4 flex flex-col items-center text-center">
             <h1
-            className="font-bold text-5xl sm:text-5xl md:text-5xl inline-block pt-20 pb-14"
-            style={{
-              background: "linear-gradient(180deg, #F86531, #C42F35, #13324F)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Speakers
-          </h1>
+              className="font-bold text-5xl sm:text-5xl md:text-5xl inline-block pt-20 pb-4 text-center"
+              style={{
+                background: "linear-gradient(180deg, #F86531, #C42F35, #13324F)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              Speakers
+            </h1>
+            <p className="text-center text-gray-300 text-lg md:text-xl font-medium mb-12">
+              E-Summit &apos;27 speakers to be announced soon!
+            </p>
           </div>
 
           <div className="flex justify-center">
@@ -82,7 +85,7 @@ const page: FunctionComponent<Props> = () => {
             >
               <TabsList>
                 <TabsTrigger value="presentSpeaker" className="text-sm sm:text-base md:text-lg lg:text-xl font-medium">
-                  Present Speakers
+                  E-Summit &apos;26 Speakers
                 </TabsTrigger>
                 <TabsTrigger value="pastSpeaker" className="text-sm sm:text-base md:text-lg lg:text-xl font-medium">
                   Past Speakers
@@ -92,32 +95,32 @@ const page: FunctionComponent<Props> = () => {
   <div className="pt-16">
 
     <SpeakerSection
-      title="Keynote Speakers"
+      title="Keynote Speakers 2026"
       speakers={present_speakers_data.keynote}
     />
 
     <SpeakerSection
-      title="Shark Tank Panel"
+      title="Shark Tank Panel 2026"
       speakers={present_speakers_data.sharktank}
     />
 
     <SpeakerSection
-      title="VC Panel"
+      title="VC Panel 2026"
       speakers={present_speakers_data.vcpanel}
     />
 
     <SpeakerSection
-      title="AI Panel"
+      title="AI Panel 2026"
       speakers={present_speakers_data.aipanel}
     />
 
     <SpeakerSection
-      title="Gaming Panel"
+      title="Gaming Panel 2026"
       speakers={present_speakers_data.gamingpanel}
     />
 
 <SpeakerSection
-      title="Comic Panel"
+      title="Comic Panel 2026"
       speakers={present_speakers_data.comicpanel}
     />
 

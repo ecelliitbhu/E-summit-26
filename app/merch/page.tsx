@@ -17,10 +17,10 @@ export default function CardWithForm() {
     <>
       {/* Interactive Background */}
       <InteractiveBackground/>
-      <div className="flex flex-col items-center justify-center w-full min-h-screen">
-        <div className="mt-0 mb-0 text-center">
-          <p
-            className="font-bold text-3xl sm:text-6xl md:text-12xl inline-block"
+      <div className="flex flex-col items-center justify-center w-full min-h-screen pt-36 px-4">
+        <div className="text-center">
+          <h1
+            className="font-bold text-4xl sm:text-6xl md:text-7xl inline-block pb-4 text-center"
             style={{
               background: "linear-gradient(180deg, #F86531, #C42F35, #13324F)",
               WebkitBackgroundClip: "text",
@@ -28,26 +28,26 @@ export default function CardWithForm() {
             }}
           >
             Merchandise
+          </h1>
+          <p className="text-center text-gray-300 text-lg md:text-xl font-medium mt-1 mb-3">
+            E-Summit &apos;27 merchandise to be revealed soon!
           </p>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#F86531] text-sm font-semibold mb-6">
+            Official E-Summit &apos;26 Merchandise
+          </div>
         </div>
 
-        <hr />
-
-        <p className="text-white text-xl font-semibold mt-12 mb-6">
-          Official E-Summit ’27 Merchandise
-        </p>
-
-        <div className="flex justify-center mb-24">
-          <Card className="w-[95%] sm:w-[90%] md:w-[85%] lg:w-[75%] bg-transparent border border-white rounded-lg">
-            <CardContent className="p-6">
+        <div className="flex justify-center w-full mb-24">
+          <Card className="w-[95%] sm:w-[90%] md:w-[85%] lg:w-[75%] bg-transparent border border-white/30 rounded-2xl overflow-hidden backdrop-blur-sm shadow-2xl">
+            <CardContent className="p-4 sm:p-6">
              <div className="w-full flex justify-center">
                 <Image
                   unoptimized
                   src="/images/merch.jpeg"
-                  alt="E-Summit 27 Official Merchandise"
+                  alt="Official E-Summit '26 Merchandise"
                   width={1600}
                   height={800}
-                  className="w-full max-w-[1200px] h-auto object-contain"
+                  className="w-full max-w-[1200px] h-auto object-contain rounded-lg"
                   priority
                 />
               </div>

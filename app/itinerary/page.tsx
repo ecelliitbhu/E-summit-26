@@ -11,14 +11,34 @@ type Props = OwnProps;
 const Page: FunctionComponent<Props> = () => {
   return (
     
-    <section className={`w-full pt-16 ${poppins.className}`}>
-        <InteractiveBackground />
+    <section className={`w-full pt-28 ${poppins.className}`}>
+      <InteractiveBackground />
       <div className="relative w-full min-h-screen overflow-x-auto px-4">
+        {/* Header section matching Speakers page */}
+        <div className="text-center pt-8 pb-4">
+          <h1
+            className="font-bold text-5xl sm:text-5xl md:text-5xl inline-block pb-4 text-center"
+            style={{
+              background: "linear-gradient(180deg, #F86531, #C42F35, #13324F)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            Itinerary 2026
+          </h1>
+          <p className="text-center text-gray-300 text-lg md:text-xl font-medium mb-4">
+            E-Summit &apos;27 itinerary to be announced soon!
+          </p>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#F86531] text-sm font-semibold">
+            Displaying Past Itinerary (E-Summit &apos;26)
+          </div>
+        </div>
+
         <table
           className="
             border-collapse border-4 border-[#011854]
             w-full max-w-5xl
-            mx-auto my-12
+            mx-auto my-8
             text-lg text-center
             rounded-2xl overflow-hidden
             backdrop-blur-sm bg-black/30
@@ -51,7 +71,7 @@ const Page: FunctionComponent<Props> = () => {
           <tbody>
             <tr className="bg-black/80 text-white hover:bg-[#C42F35]/20 transition-all duration-300">
               <td className="border-4 border-[#011854] p-6 text-[#F86531] font-semibold">
-                29th Jan, 2027
+                29th Jan, 2026
               </td>
               <td className="border-4 border-[#011854] p-6">
                 6:30 PM - 7:30 PM
@@ -68,7 +88,7 @@ const Page: FunctionComponent<Props> = () => {
     rowSpan={3}
     className="border-4 border-[#011854] p-6 text-[#F86531] font-semibold"
   >
-    29th Jan, 2027
+    29th Jan, 2026
   </td>
 
   <td className="border-4 border-[#011854] p-6">
@@ -84,7 +104,7 @@ const Page: FunctionComponent<Props> = () => {
     rowSpan={3}
     className="border-4 border-[#011854] p-6"
   >
-    Inauguration Ceremony, E-Summit ’27
+    Inauguration Ceremony, E-Summit ’26
     <br />
     <br />
     Ashneer Grover - Fireside Session
@@ -123,7 +143,7 @@ const Page: FunctionComponent<Props> = () => {
 
             {/* <tr className="bg-black/80 text-white hover:bg-[#C42F35]/20 transition-all duration-300">
               <td className="border-4 border-[#011854] p-6 text-[#F86531] font-semibold">
-                30th Jan, 2027
+                30th Jan, 2026
               </td>
               <td className="border-4 border-[#011854] p-6">—</td>
               <td className="border-4 border-[#011854] p-6">—</td>
@@ -136,7 +156,7 @@ const Page: FunctionComponent<Props> = () => {
     rowSpan={12}
     className="border-4 border-[#011854] p-6 text-[#F86531] font-semibold"
   >
-    30th Jan, 2027
+    30th Jan, 2026
   </td>
 
   <td className="border-4 border-[#011854] p-6">
@@ -308,7 +328,7 @@ const Page: FunctionComponent<Props> = () => {
     rowSpan={12}
     className="border-4 border-[#011854] p-6 text-[#F86531] font-semibold"
   >
-    31st Jan, 2027
+    31st Jan, 2026
   </td>
 
   <td className="border-4 border-[#011854] p-6">
@@ -464,7 +484,7 @@ const Page: FunctionComponent<Props> = () => {
     colSpan={2}
     className="border-4 border-[#011854] p-6"
   >
-    Closing Ceremony – E-Summit ’27
+    Closing Ceremony – E-Summit ’26
     <br />
     <span className="font-semibold">SB</span>
   </td>
