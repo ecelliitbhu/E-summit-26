@@ -93,7 +93,7 @@ const SpeakerCard: FunctionComponent<Props> = (props: OwnProps) => {
             target="_blank"
             rel="noreferrer"
           >
-            <FaTwitter className="text-[#13324F] text-2xl hover:text-[#C42F35] transition-colors duration-300" />
+            <FaTwitter className="text-[#4FA3E3] text-2xl hover:text-[#C42F35] transition-colors duration-300" />
           </Link>
         )}
       </div>

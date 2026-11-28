@@ -25,8 +25,8 @@ const navItems = [
 	{ name: "Partners", link: "/partners" },
 	{ name: "Merch", link: "/merch" },
 	{ name: "Initiative", link: "/initiative" },
-	{ name: "Startup-Expo", link: "/startup-expo" },
-	{ name: "Million Dollar Pitch", link: "/milliondollarpitch" },
+	{ name: "Startup Expo", link: "/startup-expo" },
+	{ name: "Million Dollar Pitch", shortName: "MDP", link: "/milliondollarpitch" },
 ];
 const sjCities = ["delhi", "mumbai", "bangalore"];
 const Navbar: FunctionComponent = () => {
@@ -62,7 +62,7 @@ const Navbar: FunctionComponent = () => {
 				className={`
           fixed left-1/2 -translate-x-1/2
           z-[9999] isolate
-          w-full max-w-[76.5rem]
+          w-full max-w-[82rem]
           px-4 md:px-0
           transition-all duration-300
           ${scrolling ? "top-2" : "top-4"}
@@ -112,15 +112,15 @@ const Navbar: FunctionComponent = () => {
 							</Link>
 							{/* ========== DESKTOP NAV (APPLE‑LIKE) ========== */}
 							<div className="hidden lg:flex items-center justify-between flex-1">
-								<ul className="flex items-center gap-2 mx-auto text-[15px] font-semibold">
+								<ul className="flex items-center gap-1 xl:gap-2 mx-auto text-[13px] xl:text-[14px] font-semibold">
 									{navItems.map((item) => {
 										const isActive = pathname === item.link;
 										return (
-											<li key={item.link}>
+											<li key={item.link} className="shrink-0">
 												<Link
 													href={item.link}
 													className={`
-                            px-3 py-1.5 rounded-full
+                            px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap block
                             transition-all duration-200
                             ${
 								isActive
@@ -129,7 +129,14 @@ const Navbar: FunctionComponent = () => {
 							}
                           `}
 												>
-													{item.name}
+													{"shortName" in item && item.shortName ? (
+														<>
+															<span className="hidden xl:inline">{item.name}</span>
+															<span className="xl:hidden">{item.shortName}</span>
+														</>
+													) : (
+														item.name
+													)}
 												</Link>
 											</li>
 										);
@@ -138,7 +145,7 @@ const Navbar: FunctionComponent = () => {
 									<li
 										onMouseEnter={handleSJEnter}
 										onMouseLeave={handleSJLeave}
-										className="relative"
+										className="relative shrink-0"
 									>
 										<DropdownMenu
 											open={isHoveringSJ}
@@ -147,9 +154,9 @@ const Navbar: FunctionComponent = () => {
 											<DropdownMenuTrigger asChild>
 												<button
 													className="
-                            px-3 py-1.5 rounded-full
+                            px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap
                             text-white/70 hover:text-white hover:bg-white/5
-                            flex items-center gap-1 text-[13px] font-medium
+                            flex items-center gap-1 text-[13px] xl:text-[14px] font-semibold
                             transition-colors
                           "
 												>
@@ -183,13 +190,13 @@ const Navbar: FunctionComponent = () => {
 												{sjCities.map((city) => (
 													<DropdownMenuItem
 														key={city}
-														className="cursor-pointer"
+														className="cursor-pointer text-[#4FA3E3] hover:text-white hover:bg-white/10 transition-colors"
 													>
 														<Link
 															href={`/SJ/${city}`}
 															className="flex w-full items-center justify-between text-sm"
 														>
-															<span>
+															<span className="font-medium text-[#4FA3E3] group-hover:text-white transition-colors">
 																SJ –{" "}
 																{city
 																	.charAt(0)
@@ -200,7 +207,7 @@ const Navbar: FunctionComponent = () => {
 															</span>
 															<ChevronDown
 																size={13}
-																className="rotate-[-90deg] text-white/40"
+																className="rotate-[-90deg] text-[#4FA3E3]/60"
 															/>
 														</Link>
 													</DropdownMenuItem>
