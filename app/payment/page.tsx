@@ -1438,7 +1438,7 @@ const PageContent: FunctionComponent = () => {
 						<div className="w-full bg-black/60 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl">
 							<div className="text-center mb-6">
 								<h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
-									Startup Junction 2026 — {startupJunctionCities[sjCity].label}
+									Startup Junction 2026 - {startupJunctionCities[sjCity].label}
 								</h2>
 								<p className="text-sm font-semibold text-[#F86531] mb-2">
 									Date: {startupJunctionCities[sjCity].date}
