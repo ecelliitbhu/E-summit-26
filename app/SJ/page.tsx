@@ -3,12 +3,25 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-export default function SJPage() {
+interface SJPageProps {
+  city?: string;
+  date?: string;
+}
+
+export default function SJPage({ city, date }: SJPageProps = {}) {
   const logos = [
-    { src: "/images/logo1.png", alt: "Logo 1" },
-    { src: "/images/logo2.jpg", alt: "Logo 2" },
-    { src: "/images/logo3.png", alt: "Logo 3" },
-    { src: "/images/logo4.jpg", alt: "Logo 4" },
+    {
+      src: "/sj2026-startups/Capsule%20Workspace%20Rocket%20Logo.png",
+      alt: "Partner Startup 1",
+    },
+    {
+      src: "/sj2026-startups/Untitled%20Design%20(23).png",
+      alt: "Partner Startup 2",
+    },
+    {
+      src: "/sj2026-startups/Untitled%20Design%20(24).png",
+      alt: "Partner Startup 3",
+    },
   ];
 
   return (
@@ -16,20 +29,38 @@ export default function SJPage() {
       <section className="text-center py-20 px-4">
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-10">
           <div className="w-full">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-[#13324F]">
-              Startup Junction 2026
+            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-[#4FA3E3]">
+              Startup Junction 2026 {city ? `- ${city}` : ""}
             </h1>
             <p className="text-xl md:text-2xl text-[#C42F35] mb-6 italic">
               Where Ambition Meets Investment
             </p>
             <p className="text-lg md:text-xl max-w-2xl mx-auto mb-4 text-gray-300">
               An exclusive forum connecting high-potential startups with India’s top
-              venture firms — in Bangalore, Delhi, and Mumbai.
+              venture firms - in Bangalore, Delhi, and Mumbai.
             </p>
-            <p className="text-lg font-medium mb-6 text-gray-200">
-              Date:{" "}
-              <span className="text-[#F86531] font-semibold">December 5, 2026</span>
-            </p>
+            <div className="text-lg font-medium mb-6 text-gray-200">
+              {city ? (
+                <p>
+                  Date:{" "}
+                  <span className="text-[#F86531] font-semibold">
+                    {date || (city.toLowerCase() === "bangalore" ? "December 12, 2026" : "December 5, 2026")}
+                  </span>
+                </p>
+              ) : (
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-base md:text-lg">
+                  <p>
+                    <span className="text-gray-400">Bangalore:</span>{" "}
+                    <span className="text-[#F86531] font-semibold">December 12, 2026</span>
+                  </p>
+                  <span className="hidden sm:inline text-gray-500">•</span>
+                  <p>
+                    <span className="text-gray-400">Mumbai &amp; Delhi:</span>{" "}
+                    <span className="text-[#F86531] font-semibold">December 5, 2026</span>
+                  </p>
+                </div>
+              )}
+            </div>
 
         
             <div className="flex flex-col items-center gap-4">
@@ -38,12 +69,20 @@ export default function SJPage() {
                 asChild
                 className="px-8 py-3 text-lg font-semibold text-black bg-gradient-to-r from-[#F86531] via-[#C42F35] to-[#13324F] hover:opacity-90 transition-all duration-200"
               >
-                <Link href={"/payment?type=startup_junction"}>Register Now</Link>
+                <Link
+                  href={
+                    city
+                      ? `/payment?type=startup_junction&city=${city.toLowerCase()}`
+                      : "/payment?type=startup_junction"
+                  }
+                >
+                  Register Now
+                </Link>
               </Button>
 
             
               <div className="mt-6 w-full">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 justify-center">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 justify-center max-w-3xl mx-auto">
 
                   {logos.map((lg, idx) => (
                     <div
@@ -69,11 +108,11 @@ export default function SJPage() {
         </div>
       </section>
       <section className="py-16 px-6 md:px-20">
-        <h2 className="text-3xl font-bold text-center mb-8 text-[#13324F]">
+        <h2 className="text-3xl font-bold text-center mb-8 text-[#4FA3E3]">
           About Startup Junction
         </h2>
         <p className="max-w-3xl mx-auto text-center text-gray-300 mb-8">
-          India’s metros are bursting with entrepreneurial energy — but many
+          India’s metros are bursting with entrepreneurial energy - but many
           events prioritize quantity over quality. Startup Junction changes the
           game by handpicking founders and investors to foster meaningful,
           sector-focused connections.
@@ -96,12 +135,12 @@ export default function SJPage() {
         </div>
       </section>
       <section className="py-16 px-6 md:px-20">
-        <h2 className="text-3xl font-bold text-center mb-8 text-[#13324F]">
+        <h2 className="text-3xl font-bold text-center mb-8 text-[#4FA3E3]">
           The Startup Junction Experience
         </h2>
         <div className="max-w-5xl mx-auto space-y-6 text-gray-300 text-lg leading-relaxed">
           <p>
-            Startup Junction 2026 is not just another startup event — it’s a bridge between
+            Startup Junction 2026 is not just another startup event - it’s a bridge between
             vision and investment.
           </p>
           <p>
@@ -110,7 +149,7 @@ export default function SJPage() {
         </div>
       </section>
       <section className="py-16 px-6 md:px-20">
-        <h2 className="text-3xl font-bold text-center mb-8 text-[#13324F]">
+        <h2 className="text-3xl font-bold text-center mb-8 text-[#4FA3E3]">
           Why Participate?
         </h2>
 
@@ -137,8 +176,8 @@ export default function SJPage() {
         </div>
       </section>
       <section className="py-16 px-6 md:px-20 text-center">
-        <h2 className="text-3xl font-bold mb-8 text-[#13324F]">
-          Legacy of Excellence — Powered by E-Cell, IIT BHU
+        <h2 className="text-3xl font-bold mb-8 text-[#4FA3E3]">
+          Legacy of Excellence - Powered by E-Cell, IIT BHU
         </h2>
 
         <div className="max-w-4xl mx-auto">
