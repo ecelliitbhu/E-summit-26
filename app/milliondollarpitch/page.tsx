@@ -30,7 +30,7 @@ const page: FunctionComponent<Props> = () => {
                         <p>• Featuring Shark Tank Founders</p>
                         <p>• Exclusive Networking Dinner at Ganga Ghats</p>
                     </div>
-                    <p className="mt-8 text-base md:text-lg font-semibold uppercase tracking-wide text-[#F86531]">29th Jan – 31st Jan · IIT BHU, Varanasi</p>
+                    <p className="mt-8 text-base md:text-lg font-semibold uppercase tracking-wide text-[#F86531]">29th Jan - 31st Jan · IIT BHU, Varanasi</p>
                 </div>
                 <div className="mt-28 mb-24 flex justify-center">
                     <Button

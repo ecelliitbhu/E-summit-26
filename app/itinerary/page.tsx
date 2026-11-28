@@ -484,7 +484,7 @@ const Page: FunctionComponent<Props> = () => {
     colSpan={2}
     className="border-4 border-[#011854] p-6"
   >
-    Closing Ceremony – E-Summit ’26
+    Closing Ceremony - E-Summit ’26
     <br />
     <span className="font-semibold">SB</span>
   </td>

@@ -197,7 +197,7 @@ const Navbar: FunctionComponent = () => {
 															className="flex w-full items-center justify-between text-sm"
 														>
 															<span className="font-medium text-[#4FA3E3] group-hover:text-white transition-colors">
-																SJ –{" "}
+																SJ -{" "}
 																{city
 																	.charAt(0)
 																	.toUpperCase() +
@@ -447,7 +447,7 @@ const Navbar: FunctionComponent = () => {
                     "
 									>
 										<span>
-											SJ –{" "}
+											SJ -{" "}
 											{city.charAt(0).toUpperCase() +
 												city.slice(1)}
 										</span>
