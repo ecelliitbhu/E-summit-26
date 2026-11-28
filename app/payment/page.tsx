@@ -1098,6 +1098,10 @@ const PageContent: FunctionComponent = () => {
 	const router = useRouter();
 	const initialType = searchParams?.get("type") || "esummit";
 	const [type, setType] = useState(initialType);
+	const initialCity = (searchParams?.get("city")?.toLowerCase() as "mumbai" | "delhi" | "bangalore") || "mumbai";
+	const [sjCity, setSjCity] = useState<"mumbai" | "delhi" | "bangalore">(
+		initialCity === "bangalore" || initialCity === "delhi" || initialCity === "mumbai" ? initialCity : "mumbai"
+	);
 	const {
 		isAuthenticated,
 		hasProfile,
@@ -1110,6 +1114,27 @@ const PageContent: FunctionComponent = () => {
 		{ key: "esummit_startups", label: "E-Summit for Startups" },
 		{ key: "startup_junction", label: "Startup Junction" },
 	];
+
+	const startupJunctionCities = {
+		mumbai: {
+			label: "Mumbai",
+			date: "December 5, 2026",
+			title: "Register for Startup Junction Mumbai 2026",
+			src: "https://konfhub.com/widget/id/688c7c96-f2b8-442d-9c70-623f6339ba0c",
+		},
+		delhi: {
+			label: "Delhi",
+			date: "December 5, 2026",
+			title: "Register for Startup Junction 2026 - Delhi",
+			src: "https://konfhub.com/widget/id/1718d205-1c7e-416e-8c0a-7fb8da60d486",
+		},
+		bangalore: {
+			label: "Bangalore",
+			date: "December 12, 2026",
+			title: "Register for Startup Junction 2026 - Bangalore",
+			src: "https://konfhub.com/widget/id/3b083cd9-9091-4109-80b4-f2e25c28508f",
+		},
+	} as const;
 
 	return (
 		<section className="w-screen md:mt-14 p-4">
@@ -1409,14 +1434,50 @@ const PageContent: FunctionComponent = () => {
 
 				{/* -------------- STARTUP JUNCTION -------------- */}
 				{type === "startup_junction" && (
-					<div className="flex flex-col items-center text-center mt-20 border border-yellow-500/20 bg-black/40 rounded-2xl p-8">
-						<div className="text-4xl mb-3">😕</div>
-						<div className="font-bold text-xl text-yellow-400">
-							Registrations Closed
-						</div>
-						<div className="text-gray-400 text-sm mt-1">
-							Startup Junction registrations are no longer
-							available.
+					<div className="w-full max-w-4xl flex flex-col items-center mt-6 mb-20 px-4">
+						<div className="w-full bg-black/60 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl">
+							<div className="text-center mb-6">
+								<h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
+									Startup Junction 2026 — {startupJunctionCities[sjCity].label}
+								</h2>
+								<p className="text-sm font-semibold text-[#F86531] mb-2">
+									Date: {startupJunctionCities[sjCity].date}
+								</p>
+								<p className="text-gray-300 text-sm mb-5">
+									Select your city and pass below to register for Startup Junction.
+								</p>
+								<div className="inline-flex flex-wrap justify-center gap-2 bg-gray-900/80 border border-gray-700 rounded-xl p-1">
+									{(Object.keys(startupJunctionCities) as Array<keyof typeof startupJunctionCities>).map((cityKey) => {
+										const active = sjCity === cityKey;
+										return (
+											<button
+												key={cityKey}
+												type="button"
+												onClick={() => setSjCity(cityKey)}
+												className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+													active
+														? "bg-gradient-to-r from-[#F86531] to-[#C42F35] text-black shadow"
+														: "text-gray-300 hover:text-white hover:bg-gray-800"
+												}`}
+											>
+												{startupJunctionCities[cityKey].label}
+											</button>
+										);
+									})}
+								</div>
+							</div>
+							<div className="w-full overflow-hidden rounded-2xl bg-white">
+								<iframe
+									key={sjCity}
+									src={startupJunctionCities[sjCity].src}
+									id="konfhub-widget"
+									title={startupJunctionCities[sjCity].title}
+									width="100%"
+									height="500"
+									allow="payment"
+									className="border-0 w-full"
+								/>
+							</div>
 						</div>
 					</div>
 				)}

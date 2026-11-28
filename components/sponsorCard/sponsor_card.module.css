@@ -1,7 +1,7 @@
 .root {
   /* CSS Variables */
   --gap: 2rem;
-  --duration: 18s;
+  --duration: 50s;
   
   /* Layout */
   width: 100%;
