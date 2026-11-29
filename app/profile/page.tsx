@@ -151,14 +151,7 @@ function ProfileContent() {
       toast({ title: "Roll Number Required", description: "Please enter your roll number / student ID.", variant: "destructive" });
       return;
     }
-    if (!formData.linkedinUrl.trim()) {
-      toast({ title: "LinkedIn URL Required", description: "Please provide your LinkedIn profile link.", variant: "destructive" });
-      return;
-    }
-    if (!formData.resumeUrl.trim()) {
-      toast({ title: "Resume Link Required", description: "Please provide a link to your resume (e.g. Google Drive / website).", variant: "destructive" });
-      return;
-    }
+    // LinkedIn and Resume are optional — no validation required
 
     setIsSubmitting(true);
 
@@ -416,11 +409,10 @@ function ProfileContent() {
             <div>
               <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <Linkedin className="w-4 h-4 text-[#F86531]" />
-                LinkedIn Profile URL <span className="text-[#C42F35]">*</span>
+                LinkedIn Profile URL <span className="text-gray-500 text-xs font-normal">(Optional)</span>
               </label>
               <input
                 type="url"
-                required
                 value={formData.linkedinUrl}
                 onChange={(e) => handleChange("linkedinUrl", e.target.value)}
                 placeholder="https://www.linkedin.com/in/username"
@@ -432,11 +424,10 @@ function ProfileContent() {
             <div>
               <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <FileText className="w-4 h-4 text-[#F86531]" />
-                Resume Link (Google Drive / public link) <span className="text-[#C42F35]">*</span>
+                Resume Link (Google Drive / public link) <span className="text-gray-500 text-xs font-normal">(Optional)</span>
               </label>
               <input
                 type="url"
-                required
                 value={formData.resumeUrl}
                 onChange={(e) => handleChange("resumeUrl", e.target.value)}
                 placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
