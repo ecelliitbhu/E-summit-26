@@ -27,7 +27,8 @@ export const authOptions: AuthOptions = {
 
         if (!res.ok) {
           console.error("Failed to sync user with backend:", res.status);
-          return false;
+          // Allow login even if backend sync fails (backend may be down/broken)
+          return true;
         }
 
         const foundUser = await res.json();
@@ -47,7 +48,8 @@ export const authOptions: AuthOptions = {
         return true;
       } catch (err) {
         console.error("signIn callback error:", err);
-        return false;
+        // Allow login even if backend is unreachable
+        return true;
       }
     },
     async jwt({ token, user, trigger, session }) {

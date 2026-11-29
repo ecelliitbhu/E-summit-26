@@ -74,18 +74,16 @@ export default function Footer() {
           </ul>
         </nav>
 
-        {/* Map and QR Code Section */}
-        <div className="w-full max-w-6xl">
+        {/* Map and QR Code Section (Naksha Map temporarily commented out) */}
+        {/* <div className="w-full max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
             
-            {/* Interactive Map Card - RESPONSIVE with hidden bottom bar */}
             <Link
               href="https://naksha.tech/"
               target="_blank"
               rel="noreferrer"
               className="lg:col-span-2 block relative h-[280px] sm:h-[350px] lg:h-[400px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-700 group"
             >
-              {/* Iframe container with extra height to hide bottom bar */}
               <div className="absolute inset-0 -bottom-16">
                 <iframe
                   src="https://naksha.tech/" 
@@ -100,13 +98,11 @@ export default function Footer() {
                 />
               </div>
               
-              {/* Clickable Overlay */}
               <div 
                 className="absolute inset-0 cursor-pointer z-10" 
                 style={{ backgroundColor: 'rgba(0, 0, 0, 0)' }}
               />
               
-              {/* Floating 'Search Directions' Bar - RESPONSIVE */}
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 md:right-auto md:w-64 z-20">
                 <div className="flex items-center gap-2 sm:gap-3 bg-blue-500 group-hover:bg-blue-600 text-white p-2.5 sm:p-3 rounded-xl shadow-lg backdrop-blur-md transition-all duration-300 transform group-hover:-translate-y-1">
                   <div className="bg-white/20 p-1.5 sm:p-2 rounded-lg">
@@ -120,7 +116,6 @@ export default function Footer() {
               </div>
             </Link>
 
-            {/* QR Code Card - RESPONSIVE */}
             <div className="flex flex-col justify-center items-center bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 h-[320px] sm:h-[350px] lg:h-[400px]">
               <Link
                 href="https://naksha.tech/"
@@ -128,7 +123,6 @@ export default function Footer() {
                 rel="noreferrer"
                 className="group flex flex-col items-center"
               >
-                {/* Bigger Container for QR - RESPONSIVE */}
                 <div className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-64 lg:h-64 mb-4 sm:mb-6 p-2 sm:p-3 border-2 border-dashed border-gray-300 rounded-2xl group-hover:border-blue-500 transition-colors duration-300 bg-white">
                   <Image
                     src="/images/NakSha.png"
@@ -139,7 +133,6 @@ export default function Footer() {
                   />
                 </div>
                 
-                {/* Clean Text - RESPONSIVE */}
                 <div className="text-center space-y-1">
                   <h3 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-gray-100 group-hover:text-blue-600 transition-colors">
                     Scan to Navigate
@@ -152,7 +145,7 @@ export default function Footer() {
             </div>
 
           </div>
-        </div>
+        </div> */}
 
         {/* Footer Text */}
         <div className="text-center space-y-2 max-w-2xl text-gray-500 dark:text-gray-400">
