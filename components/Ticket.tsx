@@ -442,8 +442,8 @@ const Ticket = () => {
                 <div className="right">
                   <div className="decoration-divider"></div>
                   <h2>DATE</h2>
-                  <h2>29 JAN-</h2>
-                  <h2>31 JAN</h2>
+                  <h2>5 MAR-</h2>
+                  <h2>7 MAR</h2>
                   <h2>2027</h2>
                   <div className="decoration-divider"></div>
                 </div>
@@ -484,8 +484,8 @@ const Ticket = () => {
                 <div className="right">
                   <div className="decoration-divider"></div>
                   <h2>DATE</h2>
-                  <h2>29 JAN-</h2>
-                  <h2>31 JAN</h2>
+                  <h2>5 MAR-</h2>
+                  <h2>7 MAR</h2>
                   <h2>2027</h2>
                   <div className="decoration-divider"></div>
                 </div>

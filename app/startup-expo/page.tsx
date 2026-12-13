@@ -57,7 +57,7 @@ const page: FunctionComponent<Props> = () => {
           </div>
 
           <p className="mt-8 text-base md:text-lg font-semibold uppercase tracking-wide text-[#F86531]">
-            29th Jan - 31st Jan · IIT BHU, Varanasi
+            5th March - 7th March · IIT BHU, Varanasi
           </p>
         </div>
 
