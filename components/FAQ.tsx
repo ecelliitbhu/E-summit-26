@@ -12,7 +12,7 @@ const data = [
     idx: 1,
     question: "When and where is the event?",
     answer:
-      "The event is taking place from 5th March to 7th March 2027 in IIT(BHU) Varanasi. However, some of the events demand submissions prior to the main event taking place.",
+      "The event is taking place in March 2027 in IIT(BHU) Varanasi. However, some of the events demand submissions prior to the main event taking place.",
   },
   {
     idx: 2,
